@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkillPath Online – Top Universities & Online Courses</title>
+<style>
+:root{--bg:#f6f8ff;--card:#fff;--text:#16213e;--muted:#5b6785;--pri:#2f5bea;--pri2:#7c3aed;--acc:#ff8a00;--line:#e3e8f5;--shadow:0 8px 28px rgba(47,91,234,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#172038;--text:#eef2ff;--muted:#a3aecb;--line:#26324f;--shadow:0 8px 28px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#172038;--text:#eef2ff;--muted:#a3aecb;--line:#26324f;--shadow:0 8px 28px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:60}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+section{padding:56px 0}
+.tag{color:var(--pri);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:6px 0 8px;line-height:1.25}
+.sub{color:var(--muted);max-width:620px}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;padding:11px 22px;border-radius:999px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(47,91,234,.35)}
+.btn.o{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.btn.w{background:var(--acc)}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--card);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:800;font-size:1.35rem}.logo span{color:var(--pri)}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:500}
+nav a:hover{color:var(--pri)}
+.hamb{display:none;background:none;border:0;font-size:1.7rem;color:var(--text);cursor:pointer}
+/* hero */
+.hero{background:linear-gradient(135deg,#1d2f8f,#5b2bd1 70%,#8a3ffc);color:#fff;padding:64px 0 70px}
+.hero .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.15;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:#ffc46b}
+.hero p{opacity:.9;margin-bottom:22px;max-width:520px}
+.search{display:flex;background:#fff;border-radius:999px;padding:5px;max-width:520px}
+.search input{flex:1;border:0;outline:0;padding:10px 16px;font:inherit;background:transparent;color:#16213e;min-width:0}
+.hbox{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:26px;backdrop-filter:blur(6px)}
+.hbox h3{margin-bottom:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats div{background:rgba(255,255,255,.14);border-radius:14px;padding:14px;text-align:center}
+.stats b{display:block;font-size:1.6rem;color:#ffc46b}
+/* universities */
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:28px}
+.uni{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:var(--shadow);transition:.25s;position:relative}
+.uni:hover{transform:translateY(-5px)}
+.uni .lg{width:68px;height:68px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.2rem}
+.uni h4{font-size:1.02rem}.uni small{color:var(--muted);display:block;margin:2px 0 12px}
+.badge{position:absolute;top:10px;right:10px;font-size:.68rem;font-weight:700;background:#e6f7ee;color:#0f8a4d;padding:3px 9px;border-radius:999px}
+.uni .btn{padding:8px 16px;font-size:.88rem}
+/* courses */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 18px;border-radius:999px;cursor:pointer;font:inherit;font-weight:600}
+.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:.25s}
+.course:hover{transform:translateY(-5px)}
+.course .top{height:110px;display:grid;place-items:center;font-size:2.4rem;color:#fff}
+.course .in{padding:16px}
+.course .hot{font-size:.72rem;font-weight:700;color:var(--acc)}
+.course h4{font-size:1.1rem;margin:2px 0}
+.course p{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.course .meta{display:flex;justify-content:space-between;align-items:center}
+/* misc */
+.alt{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.step i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;margin-bottom:10px}
+.offer{background:linear-gradient(135deg,#ff8a00,#ff5e62);color:#fff;border-radius:22px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.offer ul{list-style:none;margin-top:8px}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
+.r{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.r b{display:block;margin-top:10px}.r small{color:var(--muted)}
+footer{background:#0f1730;color:#c5cdea;padding:44px 0 26px}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:26px}
+footer h5{color:#fff;margin-bottom:10px}footer li{list-style:none;margin:6px 0;font-size:.92rem}
+footer .c{text-align:center;margin-top:28px;font-size:.85rem;opacity:.7}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:40}
+/* popup */
+.ov{position:fixed;inset:0;background:rgba(8,12,30,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:100;backdrop-filter:blur(3px)}
+.ov.show{display:flex;animation:f .3s}
+@keyframes f{from{opacity:0}to{opacity:1}}
+.pop{background:var(--card);color:var(--text);border-radius:22px;max-width:430px;width:100%;max-height:92vh;overflow:auto;position:relative;animation:u .35s}
+@keyframes u{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.pop .hd{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:24px 22px 18px}
+.pop .bd{padding:20px 22px 24px}
+.x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:1.3rem;cursor:pointer}
+.pop input,.pop select{width:100%;padding:12px 14px;margin-bottom:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--bg);color:var(--text)}
+.pop .btn{width:100%}
+.ok{text-align:center;display:none;padding:10px 0}
+/* animations */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#1d2f8f,#5b2bd1,#8a3ffc,#1d2f8f);background-size:300% 300%;animation:gs 14s ease infinite}
+@keyframes gs{50%{background-position:100% 50%}}
+.hero .wrap{position:relative;z-index:2}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.45;animation:fl 9s ease-in-out infinite}
+.b1{width:300px;height:300px;background:#ff8a00;top:-90px;left:-70px}
+.b2{width:260px;height:260px;background:#22d3ee;bottom:-80px;right:12%;animation-delay:-3s}
+.b3{width:200px;height:200px;background:#f472b6;top:30%;right:-60px;animation-delay:-6s}
+@keyframes fl{50%{transform:translate(30px,-34px) scale(1.12)}}
+.fl{position:absolute;z-index:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600;animation:fl 6s ease-in-out infinite}
+.f1{top:16px;right:4%}.f2{bottom:16px;left:4%;animation-delay:-2s}.f3{bottom:16px;right:4%;animation-delay:-4s}
+#rot{display:inline-block;transition:.35s}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+.btn:hover::after{left:130%;transition:.6s}
+.wa{animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+header{transition:box-shadow .3s}header.sc{box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.pgb{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--pri2));z-index:70}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.uni .lg{transition:.3s}.uni:hover .lg{transform:scale(1.1) rotate(-6deg);box-shadow:0 0 0 8px rgba(47,91,234,.15)}
+.course .top{transition:.4s}.course:hover .top{transform:scale(1.06)}.course{overflow:hidden}
+.mq{overflow:hidden;background:var(--card);border-bottom:1px solid var(--line);padding:16px 0}
+.mq .tr{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq:hover .tr{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mi{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap;margin-right:44px;color:var(--muted)}
+.mi i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.72rem;font-style:normal}
+/* pathways */
+.tl{position:relative;margin-top:34px;padding:8px 0}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;background:var(--line);transform:translateX(-50%);border-radius:4px}
+.fill{position:absolute;left:50%;top:0;width:4px;height:0;background:linear-gradient(var(--pri),var(--pri2),var(--acc));transform:translateX(-50%);border-radius:4px;transition:height .25s;z-index:1}
+.tn{position:relative;width:50%;padding:0 40px 32px 0;text-align:right;opacity:0;transform:translateX(-34px);transition:opacity .6s,transform .6s}
+.tn.rt{margin-left:50%;padding:0 0 32px 40px;text-align:left;transform:translateX(34px)}
+.tn.on{opacity:1;transform:none}
+.dot{position:absolute;top:4px;right:-23px;width:46px;height:46px;border-radius:50%;background:var(--card);border:3px solid var(--pri);display:grid;place-items:center;font-size:1.3rem;z-index:2;transition:.4s}
+.tn.rt .dot{right:auto;left:-23px}
+.tn.on .dot{background:var(--pri);box-shadow:0 0 0 7px rgba(47,91,234,.2)}
+.tn .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.tn h4{font-size:1.08rem;margin-bottom:2px}.tn p{color:var(--muted);font-size:.92rem}
+.chip{display:inline-block;font-size:.72rem;font-weight:700;color:var(--pri);background:rgba(47,91,234,.1);padding:3px 11px;border-radius:999px;margin-bottom:6px}
+.roles span{display:inline-block;margin:4px 3px 0;padding:4px 12px;border-radius:999px;background:rgba(124,58,237,.12);font-size:.82rem;font-weight:600}
+.fin .box{border:2px solid var(--acc)}
+@media(max-width:860px){.fl{display:none}}
+@media(max-width:720px){.tl::before,.fill{left:23px}.tn,.tn.rt{width:100%;margin-left:0;padding:0 0 26px 66px;text-align:left;transform:translateY(24px)}.tn.on{transform:none}.dot,.tn.rt .dot{left:0;right:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.tn{opacity:1!important;transform:none!important}}
+/* responsive */
+@media(max-width:860px){
+.hero .grid,footer .g{grid-template-columns:1fr 1fr}
+.hero .grid{grid-template-columns:1fr}
+.hamb{display:block}
+nav{position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);display:none}
+nav.open{display:block}
+nav ul{flex-direction:column;gap:0;padding:8px 18px}
+nav li{padding:12px 0;border-bottom:1px solid var(--line)}
+.hd-btn{display:none}
+}
+@media(max-width:520px){section{padding:40px 0}footer .g{grid-template-columns:1fr}.ugrid{grid-template-columns:1fr 1fr;gap:12px}.uni{padding:18px 10px}.offer{padding:24px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="logo" href="#home">Skill<span>Path</span></a>
+<nav id="nav"><ul>
+<li><a href="#universities">Universities</a></li><li><a href="#courses">Courses</a></li>
+<li><a href="#pathways">Pathways</a></li><li><a href="#process">Process</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav>
+<button class="btn hd-btn" data-open>Free Counselling</button>
+<button class="hamb" id="hamb" aria-label="Menu">☰</button>
+</div>
+</header>
+
+<section class="hero" id="home" style="padding-top:64px">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="fl f1">🎓 UGC Approved</div><div class="fl f2">📈 Career Growth</div><div class="fl f3">🏅 NAAC A++</div>
+<div class="wrap grid">
+<div>
+<span class="tag" style="color:#ffc46b">Admissions Open 2026</span>
+<h1>India ki Top Universities se <em id="rot">Online Degree</em> karo</h1>
+<p>UGC-approved online &amp; distance programs compare karo, scholarship pao aur apne career ko next level par le jao.</p>
+<form class="search" id="sf"><input id="q" placeholder="Course ya university search karo..." aria-label="Search"><button class="btn w" type="submit">Search</button></form>
+</div>
+<div class="hbox">
+<h3>Why students trust us</h3>
+<div class="stats">
+<div><b data-n="100" data-s="K+">100K+</b>Students</div><div><b data-n="50" data-s="+">50+</b>Universities</div>
+<div><b data-n="100" data-s="+">100+</b>Courses</div><div><b data-n="10" data-s="%">10%</b>Scholarship</div>
+</div>
+<button class="btn w" data-open style="width:100%;margin-top:16px">Get Free Counselling</button>
+</div>
+</div>
+</section>
+
+<div class="mq"><div class="tr" id="tr"></div></div>
+
+<section id="universities">
+<div class="wrap">
+<span class="tag">Top Universities</span>
+<h2>Hamare Partner Universities</h2>
+<p class="sub">NAAC accredited aur UGC-DEB approved universities me se apni pasand ki university choose karo.</p>
+<div class="ugrid" id="ug"></div>
+</div>
+</section>
+
+<section class="alt" id="courses">
+<div class="wrap">
+<span class="tag">Featured Programs</span>
+<h2>Explore Our Courses</h2>
+<p class="sub">Category select karo aur apne liye best course dhundo.</p>
+<div class="tabs" id="tabs"></div>
+<div class="cgrid" id="cg"></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="offer">
+<div><h2 style="margin:0">Fees ki chinta? Hum hain na!</h2>
+<ul><li>✓ Skillpath Scholarship up to 10%</li><li>✓ University Scholarships</li><li>✓ Flexible No-Cost EMI</li></ul></div>
+<button class="btn" data-open style="background:#fff;color:#ff5e62">Check Scholarship</button>
+</div>
+</div>
+</section>
+
+<section id="pathways">
+<div class="wrap">
+<span class="tag">Career Pathways</span>
+<h2>Apna Career Roadmap Chuno</h2>
+<p class="sub">12th se leke top career tak ka step-by-step rasta. Stream select karo aur scroll karke apna path dekho.</p>
+<div class="tabs" id="ptabs" style="margin-bottom:0"></div>
+<div class="tl" id="tl"></div>
+</div>
+</section>
+
+<section class="alt" id="process">
+<div class="wrap">
+<span class="tag">Expert Mentorship</span>
+<h2>Admission ka Simple Process</h2>
+<div class="steps">
+<div class="step"><i>1</i><h4>Profile Share Karo</h4><p class="sub">Apna background aur career goal hamare mentors ko batao.</p></div>
+<div class="step"><i>2</i><h4>Free Counselling</h4><p class="sub">Budget aur goals ke hisab se personalised suggestions.</p></div>
+<div class="step"><i>3</i><h4>Compare &amp; Shortlist</h4><p class="sub">Fees, placements aur ranking ke basis par compare karo.</p></div>
+<div class="step"><i>4</i><h4>Admission Lo</h4><p class="sub">Documents se enrollment tak poori help.</p></div>
+</div>
+</div>
+</section>
+
+<section id="reviews">
+<div class="wrap">
+<span class="tag">Student Reviews</span>
+<h2>Real Success Stories</h2>
+<div class="rev">
+<div class="r">★★★★★<p>Honest counselling mili aur scholarship bhi. Job ke saath MBA karna easy ho gaya.</p><b>Rahul Sharma</b><small>Online MBA Student</small></div>
+<div class="r">★★★★★<p>Universities compare karna bahut aasan tha. Team har step par help karti rahi.</p><b>Isha Patel</b><small>Online BCA Student</small></div>
+<div class="r">★★★★☆<p>EMI options aur document support best tha. Highly recommended!</p><b>Mayank Verma</b><small>Software Engineer</small></div>
+</div>
+</div>
+</section>
+
+<footer id="contact">
+<div class="wrap g">
+<div><h5 class="logo" style="color:#fff">Skill<span>Path</span></h5><p style="font-size:.92rem">Online degrees, diplomas aur certifications ke liye aapka trusted education partner.</p></div>
+<div><h5>Quick Links</h5><ul><li><a href="#universities">Universities</a></li><li><a href="#courses">Courses</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
+<div><h5>Programs</h5><ul><li>Online MBA</li><li>Online MCA</li><li>Online BBA</li><li>Diploma</li></ul></div>
+<div><h5>Contact</h5><ul><li>📞 +91 00000 00000</li><li>✉ info@skillpath.example</li><li>📍 Gurugram, Haryana</li></ul></div>
+</div>
+<div class="wrap c">© 2026 SkillPath Online. All rights reserved.</div>
+</footer>
+
+<a class="wa" href="#" data-open aria-label="Enquire">💬</a>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="pt">
+<div class="pop">
+<button class="x" id="cx" aria-label="Close">×</button>
+<div class="hd"><h3 id="pt">🎓 Free Career Counselling</h3><p style="opacity:.9;font-size:.92rem">Form bharo, hamare expert 24 ghante me call karenge. Scholarship up to 10%!</p></div>
+<div class="bd">
+<form id="lf">
+<input id="nm" required placeholder="Aapka naam">
+<input id="ph" required type="tel" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number">
+<select id="pc" required></select>
+<button class="btn" type="submit">Get Free Callback</button>
+</form>
+<div class="ok" id="ok"><div style="font-size:2.5rem">✅</div><h3>Thank you!</h3><p class="sub" style="margin:auto">Hamari team jaldi aapse contact karegi.</p></div>
+</div>
+</div>
+</div>
+
+<script>
+const UNIS=[
+["Amity University","AU","Noida","#2f5bea","Admission Open"],["Manipal Online","MU","Jaipur","#e8590c","Admission Open"],
+["NMIMS Online","NM","Mumbai","#7c3aed","Admission Open"],["Chandigarh University","CU","Punjab","#0f8a4d","Admission Open"],
+["Jain University","JU","Bengaluru","#d6336c","Trending"],["UPES Online","UP","Dehradun","#1971c2","Trending"],
+["VIT Online","VT","Vellore","#c92a2a","Top Ranked"],["Sharda University","SU","Greater Noida","#087f5b","Popular"],
+["Amrita Online","AM","Kerala","#f08c00","Trending"],["DY Patil University","DY","Pune","#5f3dc4","Admission Open"],
+["IMT CDL","IM","Ghaziabad","#364fc7","Popular"],["OP Jindal Global","OP","Sonipat","#e03131","Top Ranked"]];
+const CATS=["Online PG","Online UG","Diploma","Executive","Certification"];
+const COURSES=[
+["Online MBA","2 Years","Specializations in Marketing, Finance, HR & more","Online PG","⚡ Best Choice","#2f5bea"],
+["Online MCA","2 Years","Software, Cloud & AI focused curriculum","Online PG","Trending","#7c3aed"],
+["Online MCom","2 Years","25+ specializations for commerce careers","Online PG","","#0f8a4d"],
+["Online MA","2 Years","Humanities & social sciences programs","Online PG","","#d6336c"],
+["Online BBA","3 Years","Foundation of business management","Online UG","Popular","#e8590c"],
+["Online BCA","3 Years","Programming, databases & web technologies","Online UG","Trending","#1971c2"],
+["Online BCom","3 Years","Accounting, taxation & finance basics","Online UG","","#087f5b"],
+["Online BA","3 Years","Flexible arts degree for all backgrounds","Online UG","","#5f3dc4"],
+["PGD Data Science","1 Year","Python, ML & analytics for professionals","Diploma","Hot","#364fc7"],
+["Digital Marketing","1 Year","SEO, ads, social media & analytics","Diploma","Popular","#f08c00"],
+["PGD HR Management","1 Year","Talent, payroll & people management","Diploma","","#c92a2a"],
+["Executive MBA","12–18 Months","Leadership program for working managers","Executive","Premium","#1d2f8f"],
+["Business Analytics","12 Months","Data-driven decision making program","Executive","","#7c3aed"],
+["Data Analytics","3 Months","Beginner friendly certification","Certification","Free","#0f8a4d"],
+["Cyber Security","3 Months","Security fundamentals & ethical hacking","Certification","","#e03131"],
+["MS Excel","2 Months","From basics to advanced dashboards","Certification","Free","#2f5bea"]];
+const $=s=>document.querySelector(s);
+const ug=$("#ug"),cg=$("#cg"),tabs=$("#tabs");
+let io;
+function reveal(list){
+ if(!("IntersectionObserver" in window))return;
+ io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;io.unobserve(el);el.classList.add("in");setTimeout(()=>{el.classList.remove("rv","in");el.style.transitionDelay=""},1100)}}),{threshold:.1});
+ [...list].forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%6)*80+"ms";io.observe(el)});
+}
+UNIS.forEach(u=>{ug.insertAdjacentHTML("beforeend",`<div class="uni"><span class="badge">${u[4]}</span><div class="lg" style="background:${u[3]}">${u[1]}</div><h4>${u[0]}</h4><small>📍 ${u[2]}</small><button class="btn o" data-open>Enquire Now</button></div>`)});
+let cat=CATS[0],term="";
+function renderC(){
+ const l=COURSES.filter(c=>(term?true:c[3]===cat)&&(c[0]+c[2]+c[3]).toLowerCase().includes(term));
+ cg.innerHTML=l.length?l.map(c=>`<div class="course"><div class="top" style="background:${c[5]}">🎓</div><div class="in"><span class="hot">${c[4]}</span><h4>${c[0]}</h4><p>${c[2]}</p><div class="meta"><small>⏱ ${c[1]}</small><button class="btn o" style="padding:7px 16px" data-open data-c="${c[0]}">Enquire</button></div></div></div>`).join(""):"<p class='sub'>Koi course nahi mila.</p>";
+ reveal(cg.querySelectorAll(".course"));
+}
+function renderT(){tabs.innerHTML=CATS.map(c=>`<button class="tab ${c===cat&&!term?"on":""}" data-t="${c}">${c}</button>`).join("")}
+tabs.addEventListener("click",e=>{const t=e.target.dataset.t;if(t){cat=t;term="";$("#q").value="";renderT();renderC()}});
+renderT();renderC();
+$("#sf").addEventListener("submit",e=>{e.preventDefault();term=$("#q").value.trim().toLowerCase();renderT();renderC();document.getElementById("courses").scrollIntoView()});
+$("#pc").innerHTML="<option value=''>Interested course select karo</option>"+COURSES.map(c=>`<option>${c[0]}</option>`).join("");
+/* marquee */
+$("#tr").innerHTML=[...UNIS,...UNIS].map(u=>`<div class="mi"><i style="background:${u[3]}">${u[1]}</i>${u[0]}</div>`).join("");
+/* rotating headline word */
+const W=["Online Degree","Online MBA","Online BCA","Online MCA","PG Diploma"],rt=$("#rot");let wi=0;
+setInterval(()=>{rt.style.opacity=0;rt.style.transform="translateY(12px)";setTimeout(()=>{wi=(wi+1)%W.length;rt.textContent=W[wi];rt.style.opacity=1;rt.style.transform="none"},350)},2600);
+/* counters */
+function count(el){const n=+el.dataset.n,s=el.dataset.s||"",t0=performance.now();(function f(t){const p=Math.min((t-t0)/1500,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)})(t0)}
+document.querySelectorAll("[data-n]").forEach(count);
+/* career pathways */
+const PW={
+"Management / MBA":{c:"Online MBA",r:["Business Manager","Marketing Head","HR Manager","Financial Analyst","Entrepreneur"],s:[
+["🎒","12th Pass","Start","Kisi bhi stream se 12th complete karo aur apna goal tay karo."],
+["📘","Online BBA / BCom","3 Years","Business, accounts aur management ki strong foundation."],
+["💼","Internship / Job","1–2 Years","Practical experience aur industry exposure banao."],
+["🎓","Online MBA","2 Years","Marketing, Finance, HR ya Analytics me specialization."],
+["🚀","Executive Program","6–12 Months","Leadership aur strategy skills ke saath senior roles ki taraf."]]},
+"IT & Technology":{c:"Online MCA",r:["Software Developer","Data Analyst","Cyber Security Analyst","Cloud Engineer","AI / ML Engineer"],s:[
+["🎒","12th (Any Stream)","Start","Maths ya computer background ho to behtar, lekin zaruri nahi."],
+["💻","Online BCA","3 Years","Programming, databases aur web technologies seekho."],
+["📜","Skill Certifications","3 Months","Data Analytics, Cyber Security ya MS Excel certification."],
+["🎓","Online MCA","2 Years","Advanced software, cloud aur AI focused curriculum."],
+["📊","PGD Data Science","1 Year","Python, ML aur analytics ke saath high-demand profile."]]},
+"Commerce & Finance":{c:"Online MCom",r:["Accountant","Financial Analyst","Tax Consultant","Banking Professional","Finance Manager"],s:[
+["🎒","12th Commerce","Start","Accounts aur economics ki basic understanding."],
+["📗","Online BCom","3 Years","Accounting, taxation aur corporate law ki padhai."],
+["🧮","MS Excel & Accounting","2–3 Months","Job-ready practical tools aur financial skills."],
+["🎓","Online MCom","2 Years","Specialization ke saath advanced finance knowledge."],
+["🏦","Executive Finance Program","12 Months","CFO-track leadership aur strategic finance."]]},
+"Arts & Teaching":{c:"Online MA",r:["Teacher / Lecturer","Content Writer","Counsellor","HR Executive","Civil Services Aspirant"],s:[
+["🎒","12th Pass","Start","Arts, commerce ya science, kisi bhi stream se shuru karo."],
+["📚","Online BA","3 Years","Flexible subjects ke saath graduation complete karo."],
+["🧑‍🏫","B.Ed / Diploma","1–2 Years","Teaching ya specialized diploma ke saath skill add karo."],
+["🎓","Online MA","2 Years","Apne subject me post-graduation aur research base."],
+["🏆","Competitive Exams","Ongoing","UGC-NET, teaching aur government exams ki taiyari."]]}
+};
+const pk=Object.keys(PW);let pcur=pk[0];
+function upd(){
+ const tl=$("#tl");if(!tl)return;
+ const h=innerHeight*.72;let last=null;
+ tl.querySelectorAll(".tn").forEach(n=>{if(n.getBoundingClientRect().top<h){n.classList.add("on");last=n}else n.classList.remove("on")});
+ const f=$("#fill");if(!f)return;
+ f.style.height=last?Math.min(tl.offsetHeight,last.getBoundingClientRect().top-tl.getBoundingClientRect().top+28)+"px":"0px";
+}
+function renderP(){
+ const p=PW[pcur],n=p.s.length;
+ $("#ptabs").innerHTML=pk.map(k=>`<button class="tab ${k===pcur?"on":""}" data-p="${k}">${k}</button>`).join("");
+ $("#tl").innerHTML='<div class="fill" id="fill"></div>'+p.s.map((s,i)=>`<div class="tn ${i%2?"rt":""}"><div class="dot">${s[0]}</div><div class="box"><span class="chip">Step ${i+1} · ${s[2]}</span><h4>${s[1]}</h4><p>${s[3]}</p></div></div>`).join("")+`<div class="tn fin ${n%2?"rt":""}"><div class="dot">🏆</div><div class="box"><span class="chip">Career Outcome</span><h4>Aap ban sakte ho</h4><div class="roles">${p.r.map(x=>`<span>${x}</span>`).join("")}</div><button class="btn" data-open data-c="${p.c}" style="margin-top:14px;padding:9px 18px">Is path ke liye Counselling</button></div></div>`;
+ upd();
+}
+$("#ptabs").addEventListener("click",e=>{const k=e.target.dataset.p;if(k){pcur=k;renderP()}});
+renderP();
+/* scroll effects */
+const pg=document.createElement("div");pg.className="pgb";document.body.appendChild(pg);
+function onS(){const d=document.documentElement;pg.style.width=(scrollY/Math.max(1,d.scrollHeight-innerHeight)*100)+"%";$("header").classList.toggle("sc",scrollY>10);upd()}
+addEventListener("scroll",onS,{passive:true});addEventListener("resize",upd);onS();
+reveal(document.querySelectorAll(".uni,.step,.r,.offer,section .tag,section h2"));
+/* mobile menu */
+$("#hamb").onclick=()=>$("#nav").classList.toggle("open");
+$("#nav").addEventListener("click",e=>{if(e.target.tagName==="A")$("#nav").classList.remove("open")});
+/* popup */
+const ov=$("#ov");
+function openP(c){ov.classList.add("show");$("#lf").style.display="";$("#ok").style.display="none";if(c)$("#pc").value=c;document.body.style.overflow="hidden"}
+function closeP(){ov.classList.remove("show");document.body.style.overflow="";try{sessionStorage.setItem("popSeen","1")}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){e.preventDefault();openP(b.dataset.c)}});
+$("#cx").onclick=closeP;
+ov.addEventListener("click",e=>{if(e.target===ov)closeP()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeP()});
+$("#lf").addEventListener("submit",e=>{e.preventDefault();$("#lf").style.display="none";$("#ok").style.display="block";setTimeout(closeP,2500)});
+/* auto popup after 5 seconds (once per visit) */
+let seen=false;try{seen=sessionStorage.getItem("popSeen")==="1"}catch(e){}
+if(!seen)setTimeout(()=>{if(!ov.classList.contains("show"))openP()},5000);
+</script>
+</body>
+</html>
